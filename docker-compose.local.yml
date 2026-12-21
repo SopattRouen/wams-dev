@@ -1,0 +1,96 @@
+# LOCAL environment (your Mac)
+#
+#   docker compose -f docker-compose.local.yml up -d --build
+#   docker compose -f docker-compose.local.yml down
+#
+# Settings: api/.env (app) and db/.env (database password). Not in git.
+# Website: http://localhost:8080   API: http://localhost:8003   DB: localhost:5433
+
+name: wams-local
+
+services:
+  #=============================> DB
+  postgres:
+    image: postgres:16-alpine
+    container_name: local-wams-db
+    ports:
+      - "127.0.0.1:5433:5432"         # DBeaver: localhost:5433
+    env_file: ./db/.env               # POSTGRES_PASSWORD
+    environment:
+      POSTGRES_DB: wams
+      POSTGRES_USER: wams
+      TZ: Asia/Phnom_Penh
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wams -d wams"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - wams_network
+
+  #=============================> API
+  api:
+    container_name: local-wams-api
+    build:
+      context: ./api
+    image: wams-api:local
+    ports:
+      - "8003:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: ./api/.env
+    # DB Connection (overrides api/.env: inside Docker the database is "postgres")
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: wams
+      DB_USERNAME: wams
+      LOG_CHANNEL: stderr
+      RUN_MIGRATIONS: "true"
+    volumes:
+      - ./data/storage:/var/www/storage/app
+    networks:
+      - wams_network
+
+  #=============================> Scheduler (php artisan schedule:work)
+  scheduler:
+    container_name: local-wams-scheduler
+    image: wams-api:local
+    command: ["php", "artisan", "schedule:work"]
+    depends_on:
+      - api
+    env_file: ./api/.env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: wams
+      DB_USERNAME: wams
+      LOG_CHANNEL: stderr
+    volumes:
+      - ./data/storage:/var/www/storage/app
+    networks:
+      - wams_network
+
+  #=============================> Web
+  web:
+    container_name: local-wams-web
+    build:
+      context: ./web
+      args:                           # built into the web app
+        VITE_API_URL: http://localhost:8003/api/v1
+        VITE_FILE_URL: http://localhost:8003/storage/
+        VITE_ENVIRONMENT: local
+    image: wams-web:local
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    networks:
+      - wams_network
+
+networks:
+  wams_network:
+    driver: bridge

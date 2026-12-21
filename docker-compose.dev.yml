@@ -1,0 +1,111 @@
+# DEV environment (development/test server)
+#
+#   docker compose -f docker-compose.dev.yml up -d --build
+#   docker compose -f docker-compose.dev.yml down
+#
+# Settings: api/.env.dev (app) and db/.env.dev (database password). Copy them to the server; not in git.
+# >>> Replace DEV_SERVER_IP below (and in api/.env.dev) with your dev server's IP or domain. <<<
+
+name: wams-dev
+
+# Keep at most 3 x 10 MB of logs per container, so logs can't fill the disk.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  #=============================> DB
+  postgres:
+    image: postgres:16-alpine
+    container_name: dev-wams-db
+    ports:
+      - "127.0.0.1:5433:5432"         # only on the server itself (SSH tunnel for DBeaver)
+    env_file: ./db/.env.dev           # POSTGRES_PASSWORD
+    environment:
+      POSTGRES_DB: wams
+      POSTGRES_USER: wams
+      TZ: Asia/Phnom_Penh
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wams -d wams"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    logging: *logging
+    networks:
+      - wams_network
+
+  #=============================> API
+  api:
+    container_name: dev-wams-api
+    build:
+      context: ./api
+    image: wams-api:dev
+    ports:
+      - "8003:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: ./api/.env.dev
+    # DB Connection
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: wams
+      DB_USERNAME: wams
+      LOG_CHANNEL: stderr
+      RUN_MIGRATIONS: "true"
+    volumes:
+      - ./data/storage:/var/www/storage/app
+    restart: unless-stopped
+    logging: *logging
+    networks:
+      - wams_network
+
+  #=============================> Scheduler (php artisan schedule:work)
+  scheduler:
+    container_name: dev-wams-scheduler
+    image: wams-api:dev
+    command: ["php", "artisan", "schedule:work"]
+    depends_on:
+      - api
+    env_file: ./api/.env.dev
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: wams
+      DB_USERNAME: wams
+      LOG_CHANNEL: stderr
+    volumes:
+      - ./data/storage:/var/www/storage/app
+    restart: unless-stopped
+    logging: *logging
+    networks:
+      - wams_network
+
+  #=============================> Web
+  web:
+    container_name: dev-wams-web
+    build:
+      context: ./web
+      args:                           # built into the web app
+        VITE_API_URL: http://DEV_SERVER_IP:8003/api/v1
+        VITE_FILE_URL: http://DEV_SERVER_IP:8003/storage/
+        VITE_ENVIRONMENT: development
+    image: wams-web:dev
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+    logging: *logging
+    networks:
+      - wams_network
+
+networks:
+  wams_network:
+    driver: bridge

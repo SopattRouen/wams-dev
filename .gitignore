@@ -1,7 +1,9 @@
 # Secrets: every machine keeps its own copy, never commit them
 .env
 **/.env
+**/.env.*
 !**/.env.example
+!**/.env.*.example
 
 # Data: database files, uploads and backups stay on each machine
 /data/
