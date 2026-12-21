@@ -1,0 +1,30 @@
+.git
+.env
+.env.*
+!.env.example
+.DS_Store
+.phpunit.result.cache
+.phpunit.cache
+node_modules
+vendor
+tests
+Jenkinsfile
+jenkins-notifications
+composer-setup.php
+db.json
+
+# Dev symlink points at /workspace — recreated by the entrypoint
+public/storage
+public/hot
+
+# Runtime data lives in the storage volume, never in the image
+storage/app/*
+storage/logs/*
+storage/pail
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/*.key
+
+# Dev config/route caches contain local paths
+bootstrap/cache/*.php

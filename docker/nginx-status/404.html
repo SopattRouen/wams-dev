@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="""utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 Not Found</title>
+    <link rel="stylesheet" href="https://v4-alpha.getbootstrap.com/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .centered {
+            text-align: center;
+            margin-top: 10%;
+        }
+        .centered h1 {
+            font-size: 6em;
+            font-weight: bold;
+            color: #dc3545;
+        }
+        .centered h4 {
+            margin-top: 20px;
+            color: #333;
+        }
+        .centered a {
+            color: #007bff;
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container centered">
+        <h1>404</h1>
+        <h4>The page you are looking for does not exist.</h4>
+        <p>Please click <a href="/">here</a> to return to the homepage.</p>
+    </div>
+    <footer>
+        &copy; <span id="year"></span> National Health System. All Rights Reserved.
+    </footer>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

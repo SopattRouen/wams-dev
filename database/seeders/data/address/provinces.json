@@ -1,0 +1,177 @@
+[
+  {
+    "id": 1,
+    "type": "ខេត្ត",
+    "code": "1",
+    "name_kh": "បន្ទាយមានជ័យ",
+    "name_en": "Banteay Meanchey"
+  },
+  {
+    "id": 2,
+    "type": "ខេត្ត",
+    "code": "2",
+    "name_kh": "បាត់ដំបង",
+    "name_en": "Battambang"
+  },
+  {
+    "id": 3,
+    "type": "ខេត្ត",
+    "code": "3",
+    "name_kh": "កំពង់ចាម",
+    "name_en": "Kampong Cham"
+  },
+  {
+    "id": 4,
+    "type": "ខេត្ត",
+    "code": "4",
+    "name_kh": "កំពង់ឆ្នាំង",
+    "name_en": "Kampong Chhnang"
+  },
+  {
+    "id": 5,
+    "type": "ខេត្ត",
+    "code": "5",
+    "name_kh": "កំពង់ស្ពឺ",
+    "name_en": "Kampong Speu"
+  },
+  {
+    "id": 6,
+    "type": "ខេត្ត",
+    "code": "6",
+    "name_kh": "កំពង់ធំ",
+    "name_en": "Kampong Thom"
+  },
+  {
+    "id": 7,
+    "type": "ខេត្ត",
+    "code": "7",
+    "name_kh": "កំពត",
+    "name_en": "Kampot"
+  },
+  {
+    "id": 8,
+    "type": "ខេត្ត",
+    "code": "8",
+    "name_kh": "កណ្ដាល",
+    "name_en": "Kandal"
+  },
+  {
+    "id": 9,
+    "type": "ខេត្ត",
+    "code": "9",
+    "name_kh": "កោះកុង",
+    "name_en": "Koh Kong"
+  },
+  {
+    "id": 10,
+    "type": "ខេត្ត",
+    "code": "10",
+    "name_kh": "ក្រចេះ",
+    "name_en": "Kratie"
+  },
+  {
+    "id": 11,
+    "type": "ខេត្ត",
+    "code": "11",
+    "name_kh": "មណ្ឌលគិរី",
+    "name_en": "Mondul Kiri"
+  },
+  {
+    "id": 12,
+    "type": "ខេត្ត",
+    "code": "12",
+    "name_kh": "រាជធានីភ្នំពេញ",
+    "name_en": "Phnom Penh"
+  },
+  {
+    "id": 13,
+    "type": "ខេត្ត",
+    "code": "13",
+    "name_kh": "ព្រះវិហារ",
+    "name_en": "Preah Vihear"
+  },
+  {
+    "id": 14,
+    "type": "ខេត្ត",
+    "code": "14",
+    "name_kh": "ព្រៃវែង",
+    "name_en": "Prey Veng"
+  },
+  {
+    "id": 15,
+    "type": "ខេត្ត",
+    "code": "15",
+    "name_kh": "ពោធិ៍សាត់",
+    "name_en": "Pursat"
+  },
+  {
+    "id": 16,
+    "type": "ខេត្ត",
+    "code": "16",
+    "name_kh": "រតនគិរី",
+    "name_en": "Ratanak Kiri"
+  },
+  {
+    "id": 17,
+    "type": "ខេត្ត",
+    "code": "17",
+    "name_kh": "សៀមរាប",
+    "name_en": "Siemreap"
+  },
+  {
+    "id": 18,
+    "type": "ខេត្ត",
+    "code": "18",
+    "name_kh": "ព្រះសីហនុ",
+    "name_en": "Preah Sihanouk"
+  },
+  {
+    "id": 19,
+    "type": "ខេត្ត",
+    "code": "19",
+    "name_kh": "ស្ទឹងត្រែង",
+    "name_en": "Stung Treng"
+  },
+  {
+    "id": 20,
+    "type": "ខេត្ត",
+    "code": "20",
+    "name_kh": "ស្វាយរៀង",
+    "name_en": "Svay Rieng"
+  },
+  {
+    "id": 21,
+    "type": "ខេត្ត",
+    "code": "21",
+    "name_kh": "តាកែវ",
+    "name_en": "Takeo"
+  },
+  {
+    "id": 22,
+    "type": "ខេត្ត",
+    "code": "22",
+    "name_kh": "ឧត្ដរមានជ័យ",
+    "name_en": "Oddar Meanchey"
+  },
+  {
+    "id": 23,
+    "type": "ខេត្ត",
+    "code": "23",
+    "name_kh": "កែប",
+    "name_en": "Kep"
+  },
+  {
+    "id": 24,
+    "type": "ខេត្ត",
+    "code": "24",
+    "name_kh": "ប៉ៃលិន",
+    "name_en": "Pailin"
+  },
+  {
+    "id": 25,
+    "type": "ខេត្ត",
+    "code": "25",
+    "name_kh": "ត្បូងឃ្មុំ",
+    "name_en": "Tboung Khmum"
+  }
+]
