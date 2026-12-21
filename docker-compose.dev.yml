@@ -93,8 +93,8 @@ services:
     build:
       context: ./web
       args:                           # built into the web app
-        VITE_API_URL: http://DEV_SERVER_IP:8003/api/v1
-        VITE_FILE_URL: http://DEV_SERVER_IP:8003/storage/
+        VITE_API_URL: http://104.248.151.0:8003/api/v1
+        VITE_FILE_URL: http://104.248.151.0:8003/storage/
         VITE_ENVIRONMENT: development
     image: wams-web:dev
     ports:
