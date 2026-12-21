@@ -86,6 +86,7 @@ services:
         VITE_FILE_URL: http://localhost:8003/storage/
         VITE_ENVIRONMENT: local
     image: wams-web:local
+    pull_policy: never
     ports:
       - "8080:80"
     depends_on:

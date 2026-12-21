@@ -99,6 +99,7 @@ services:
         VITE_FILE_URL: http://104.248.151.0:8003/storage/
         VITE_ENVIRONMENT: development
     image: wams-web:dev
+    pull_policy: never
     ports:
       - "8080:80"
     depends_on:
