@@ -36,6 +36,7 @@ services:
     build:
       context: ./api
     image: wams-api:local
+    pull_policy: never
     ports:
       - "8003:80"
     depends_on:
@@ -59,6 +60,7 @@ services:
   scheduler:
     container_name: local-wams-scheduler
     image: wams-api:local
+    pull_policy: never
     command: ["php", "artisan", "schedule:work"]
     depends_on:
       - api
