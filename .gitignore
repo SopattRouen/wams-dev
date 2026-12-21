@@ -1,27 +1,17 @@
-*.log
-.DS_Store
+# Secrets: every machine keeps its own copy, never commit them
 .env
-# .env.backup
-# .env.production
-.phpactor.json
-.phpunit.result.cache
-/.fleet
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
-/auth.json
-/node_modules
-/public/build
-/public/hot
-/public/storage
-/storage/*.key
-/storage/pail
-/vendor
-Homestead.json
-Homestead.yaml
-Thumbs.db
+**/.env
+!**/.env.example
 
-# Production env (secrets)
-.env.prod
+# Data: database files, uploads and backups stay on each machine
+/data/
+/backups/
+*.dump
+*.sql
+
+# Installed/built by Docker
+**/node_modules/
+**/vendor/
+**/dist/
+
+.DS_Store

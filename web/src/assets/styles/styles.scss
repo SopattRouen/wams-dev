@@ -1,0 +1,236 @@
+// Write your overrides
+
+@use "./print-sheet";
+
+// Keeps a text field at its designed height. A tall Khmer font makes a text
+// <input> grow past it (browsers won't shrink an input below the font's
+// natural line height), which shows when the field sits next to a select,
+// button or DateField of the normal height.
+.field-fixed-height input.v-field__input {
+  block-size: max(
+    var(--v-input-control-height, 56px),
+    1.5rem + var(--v-field-input-padding-top) + var(--v-field-input-padding-bottom)
+  );
+}
+
+// The same for a select / autocomplete / combobox, where .v-field__input is a
+// <div> holding the typed <input> and the selected value: pin the div to the
+// field height and keep its contents to one centred line.
+.field-fixed-height div.v-field__input {
+  align-items: center;
+  block-size: max(
+    var(--v-input-control-height, 56px),
+    1.5rem + var(--v-field-input-padding-top) + var(--v-field-input-padding-bottom)
+  );
+
+  > input,
+  .v-select__selection,
+  .v-autocomplete__selection,
+  .v-combobox__selection {
+    block-size: 1.5rem;
+    line-height: 1.5rem;
+  }
+}
+
+// Red circle count badge on a sidebar nav link (e.g. pending member
+// verifications — badgeClass set by the API's navigator).
+.layout-vertical-nav .nav-item-badge.nav-badge-pending {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: rgb(var(--v-theme-error));
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  min-block-size: 1.375rem;
+  min-inline-size: 1.375rem;
+  padding-block: 0;
+  padding-inline: 0.375rem;
+}
+
+// Buttons in a filter / search toolbar: the same height as the fields next to
+// them (a default-density field is 48px), icon buttons square.
+.toolbar-actions .v-btn {
+  --v-btn-height: 48px;
+}
+
+.toolbar-actions .v-btn--icon {
+  block-size: 48px;
+  inline-size: 48px;
+}
+
+// Dialog buttons (Save, Cancel, Print…): the same 48px as the fields. Icon
+// buttons (close ×, row actions), text links and toggle groups keep their size.
+.v-dialog .v-btn:not(.v-btn--icon, .v-btn--variant-text, .v-btn-group .v-btn) {
+  --v-btn-height: 48px;
+}
+
+// FormDrawer: a create / update form as a full-height drawer on the right.
+.v-dialog.form-drawer {
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+.v-dialog.v-dialog.form-drawer > .v-overlay__content {
+  border-radius: 0;
+  block-size: 100%;
+  inline-size: min(var(--form-drawer-width, 480px), 100vw) !important;
+  margin: 0 !important;
+  max-block-size: 100% !important;
+  max-inline-size: 100vw !important;
+
+  > .v-card {
+    border-radius: 0 !important;
+    block-size: 100%;
+
+    // The buttons (last block) stay at the bottom; the form above scrolls.
+    // last-of-type, not last-child: Vuetify adds a span.v-card__underlay
+    // after the content.
+    > .v-card-text {
+      flex: 0 1 auto;
+      min-block-size: 0;
+      overflow-y: auto;
+    }
+
+    > .v-card-text:last-of-type,
+    > .v-card-actions:last-of-type {
+      flex: 0 0 auto;
+      margin-block-start: auto;
+      border-block-start: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+      padding-block: 16px !important;
+    }
+  }
+
+  .v-dialog-close-btn,
+  .v-dialog-close-btn:hover {
+    inset-block-start: 14px;
+    inset-inline-end: 14px;
+    transform: none !important;
+  }
+}
+
+// Lists that keep every header and cell on one line (the table scrolls sideways instead).
+.v-table.table-nowrap {
+  th,
+  td,
+  .v-data-table-header__content {
+    white-space: nowrap;
+  }
+}
+
+// Every list: table headers stay on one line (cells still wrap).
+.v-table > .v-table__wrapper > table > thead > tr > th {
+  white-space: nowrap;
+
+  .v-data-table-header__content {
+    white-space: nowrap;
+  }
+}
+
+// List toolbar: search, filters, then buttons, all on one row from md up.
+// The search takes a larger share, the filters share the rest (both capped),
+// the buttons keep their size at the right end. (A sized VCol has no plain .v-col class, only
+// .v-col-12 / .v-col-md-2…, hence the attribute selector.) Below md the
+// fields stack as before.
+@media (min-width: 960px) {
+  .v-row.list-toolbar {
+    flex-wrap: nowrap;
+
+    // Fields share the room but never get long: a filter stops at 240px,
+    // the search at 360px, even when it is alone on the row.
+    > [class*="v-col"] {
+      flex: 1 1 0;
+      max-inline-size: 240px;
+      max-width: 240px;
+      min-inline-size: 0;
+    }
+
+    > [class*="v-col"]:has(.mdi-magnify, .mdi-magnify) {
+      flex-grow: 1.5;
+      max-inline-size: 360px;
+      max-width: 360px;
+    }
+
+    // Buttons stay at the right end.
+    > .v-col-md-auto {
+      flex: 0 0 auto;
+      max-inline-size: none;
+      max-width: none;
+    }
+
+    // Search, filters and buttons together at the right end.
+    > [class*="v-col"]:first-child {
+      margin-inline-start: auto;
+    }
+  }
+}
+
+// Sidebar and top-bar icons: one soft grey, not black (change it here).
+// The active sidebar item keeps its own colour.
+// A slate blue-grey (lighter in dark mode).
+:root {
+  --wams-icon-grey: #5e6b85;
+}
+
+.v-theme--dark {
+  --wams-icon-grey: #a3aec4;
+}
+
+.layout-vertical-nav {
+  .nav-link > a:not(.router-link-active) .nav-item-icon,
+  .nav-group > .nav-group-label .nav-item-icon {
+    color: var(--wams-icon-grey);
+  }
+}
+
+.layout-navbar .v-icon,
+.wams-icon-grey,
+.list-grid-label-icon,
+.detail-label-icon {
+  color: var(--wams-icon-grey) !important;
+  opacity: 1 !important;
+}
+
+// Required fields: a red * after the label (data-required is set by
+// src/plugins/requiredMark.js on every field with a required rule).
+[data-required] .v-field-label::after,
+.app-picker-field[data-required] > .v-label::after,
+[data-required] > .v-input__control > .v-label::after {
+  color: rgb(var(--v-theme-error));
+  content: " *";
+}
+
+// Chips: room for Khmer text (its vowels sit above and below the line) and
+// a little more padding on the sides, at every size.
+.v-application .v-chip:not(.v-chip--pill) {
+  .v-chip__content {
+    line-height: 1.5;
+  }
+
+  .v-icon--start {
+    margin-inline-end: 6px;
+  }
+
+  &.v-chip--size-default {
+    padding-inline: 14px;
+  }
+
+  &.v-chip--size-small {
+    --v-chip-height: 28px;
+
+    padding-inline: 12px;
+  }
+
+  &.v-chip--size-x-small {
+    --v-chip-height: 22px;
+
+    padding-inline: 8px;
+  }
+}
+
+// A flex child that may shrink below its content (so text-truncate works).
+.min-w-0 {
+  min-inline-size: 0;
+}

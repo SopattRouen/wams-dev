@@ -1,0 +1,571 @@
+/*
+ * Paper layouts printed from the app: the invoice (InvoicePrintSheet) and
+ * the payment receipt (ReceiptPrintSheet). Global, not scoped: a sheet is
+ * copied into the print window as plain HTML, and the dialogs show the same
+ * sheet as a preview.
+ */
+
+.inv-sheet {
+  --inv-blue: #2e6da4;
+
+  background: #fff;
+  --inv-blue-light: #5b95cc;
+  --inv-text: #3a3a3a;
+
+  color: var(--inv-text);
+  font-size: 10.5pt;
+  line-height: 1.75;
+  inline-size: 100%;
+}
+
+.inv-sheet table {
+  border-collapse: collapse;
+}
+
+.inv-sheet small {
+  font-size: 8pt;
+}
+
+.inv-bold {
+  font-weight: 700;
+}
+
+.inv-italic {
+  font-style: italic;
+}
+
+.inv-center {
+  text-align: center !important;
+}
+
+.inv-left {
+  text-align: start !important;
+}
+
+/* Header */
+.inv-head {
+  position: relative;
+  border-block-end: 2px solid var(--inv-blue);
+  padding-block-end: 3mm;
+  padding-block-start: 1mm;
+  text-align: center;
+}
+
+.inv-logo {
+  position: absolute;
+  block-size: 18mm;
+  inline-size: 18mm;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  object-fit: contain;
+}
+
+.inv-company {
+  color: var(--inv-blue);
+  font-size: 18pt;
+  font-weight: 700;
+  line-height: 1.9;
+  margin-block-end: 1mm;
+}
+
+/* The branch under the company name (multi-branch setups). */
+.inv-branch {
+  color: var(--inv-blue);
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+/* Customer & invoice info */
+.inv-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+  padding-block: 3mm;
+}
+
+.inv-customer {
+  flex: 1;
+}
+
+.inv-barcode {
+  block-size: 9mm;
+  inline-size: 65mm;
+  margin-block-end: 1mm;
+}
+
+.inv-meta .inv-lbl small {
+  margin-inline-start: 1.5mm;
+}
+
+.inv-meta th {
+  padding-inline-end: 5mm;
+  font-weight: 400;
+  text-align: start;
+}
+
+.inv-meta td {
+  min-inline-size: 45mm;
+}
+
+/* Readings & charges */
+.inv-lines {
+  border: 1px solid var(--inv-blue);
+}
+
+.inv-row {
+  display: grid;
+  grid-template-columns: 17% 15% 15% 17% 16% 20%;
+  align-items: center;
+}
+
+.inv-row > div {
+  padding-block: 1mm;
+  padding-inline: 2mm;
+  text-align: center;
+}
+
+.inv-row > div:nth-child(5),
+.inv-row > div:nth-child(6) {
+  text-align: end;
+}
+
+.inv-row-head {
+  background: var(--inv-blue);
+  color: #fff;
+  line-height: 1.55;
+}
+
+.inv-row-head > div,
+.inv-row-head > div:nth-child(5),
+.inv-row-head > div:nth-child(6) {
+  text-align: center;
+}
+
+.inv-row-head small {
+  display: block;
+}
+
+.inv-body {
+  min-block-size: 60mm;
+  padding-block: 2mm;
+}
+
+.inv-balance {
+  display: flex;
+  align-items: center;
+  margin-block-end: 2mm;
+}
+
+.inv-balance-date {
+  flex: 0 0 17%;
+  text-align: center;
+}
+
+.inv-balance-lines {
+  flex: 1;
+}
+
+.inv-balance-lines > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 3mm;
+  font-style: italic;
+}
+
+.inv-balance-lines b {
+  font-style: normal;
+  font-weight: 400;
+  inline-size: 24%;
+  padding-inline-end: 2mm;
+  text-align: end;
+}
+
+/* Payment channels */
+.inv-channels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4mm;
+  padding-block: 2mm;
+}
+
+.inv-channels img {
+  block-size: 8mm;
+  max-inline-size: 30mm;
+  object-fit: contain;
+}
+
+/* Notes & totals */
+.inv-foot,
+.inv-stub {
+  display: flex;
+  border: 1px solid var(--inv-blue);
+}
+
+.inv-notes {
+  flex: 1;
+}
+
+.inv-bar {
+  background: var(--inv-blue);
+  block-size: 7mm;
+}
+
+.inv-notes-text {
+  padding: 1.5mm 2mm;
+  font-size: 8.5pt;
+  line-height: 1.5;
+}
+
+.inv-totals {
+  inline-size: 46%;
+}
+
+.inv-totals th {
+  background: var(--inv-blue-light);
+  color: #1e3a5f;
+  font-weight: 700;
+  padding-block: 1mm;
+  padding-inline: 2mm;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.inv-totals .inv-lbl {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3mm;
+}
+
+.inv-totals th small {
+  font-size: 8.5pt;
+}
+
+.inv-totals tr.inv-dark th {
+  background: var(--inv-blue);
+  color: #fff;
+}
+
+.inv-totals td {
+  border: 1px solid #9bb8d6;
+  inline-size: 45%;
+  padding-inline: 2mm;
+  text-align: end;
+}
+
+.inv-totals td > span {
+  float: inline-start;
+}
+
+.inv-totals td.inv-big {
+  font-size: 12pt;
+  font-weight: 700;
+}
+
+/* Tear-off stub */
+.inv-cut {
+  border-block-start: 1.5px dashed #888;
+  margin-block: 4mm;
+}
+
+.inv-stub-info {
+  flex: 1;
+  padding: 2mm;
+}
+
+.inv-stub-info th {
+  padding-inline-end: 6mm;
+  font-weight: 400;
+  text-align: start;
+  vertical-align: top;
+}
+
+.inv-stub-info td {
+  font-size: 9.5pt;
+}
+
+.inv-stub .inv-totals {
+  align-self: flex-start;
+}
+
+/* Keep backgrounds when printing. */
+@media print {
+  .inv-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Payment receipt */
+.inv-sheet.rcp-sheet {
+  position: relative;
+  font-size: 10pt;
+}
+
+.rcp-title {
+  background: var(--inv-blue);
+  color: #fff;
+  font-size: 13pt;
+  font-weight: 700;
+  margin-block-start: 3mm;
+  padding-block: 1.5mm;
+  text-align: center;
+}
+
+.rcp-title small {
+  margin-inline-start: 2mm;
+  font-size: 9pt;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.rcp-sheet .inv-row {
+  grid-template-columns: 24% 13% 15% 12% 18% 18%;
+}
+
+.rcp-sheet .inv-body {
+  min-block-size: 30mm;
+}
+
+.rcp-words {
+  flex: 1;
+  padding: 2mm;
+  font-size: 9pt;
+  font-style: italic;
+}
+
+.rcp-sign {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 6mm;
+  text-align: center;
+}
+
+.rcp-sign > div {
+  inline-size: 38%;
+}
+
+.rcp-sign-line {
+  border-block-end: 1px dashed #888;
+  block-size: 14mm;
+  margin-block-end: 1mm;
+}
+
+.rcp-thanks {
+  font-size: 8.5pt;
+  margin-block-start: 4mm;
+  text-align: center;
+}
+
+.rcp-void {
+  position: absolute;
+  z-index: 1;
+  border: 4px solid rgba(220, 38, 38, 45%);
+  border-radius: 6px;
+  color: rgba(220, 38, 38, 45%);
+  font-size: 40pt;
+  font-weight: 800;
+  inset-block-start: 45%;
+  inset-inline-start: 50%;
+  padding-inline: 6mm;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-20deg);
+}
+
+/* A5 is narrower than A4: smaller heading, barcode and info columns. */
+.rcp-sheet .inv-company {
+  font-size: 15pt;
+}
+
+.rcp-sheet .inv-barcode {
+  inline-size: 48mm;
+}
+
+.rcp-sheet .inv-meta td {
+  min-inline-size: 28mm;
+}
+
+.rcp-sheet .inv-totals {
+  inline-size: 52%;
+}
+
+/* On-screen preview in the dialogs: the sheet on a white page, at paper size,
+   over a grey backdrop. The page padding equals the print margins. */
+.paper-preview {
+  overflow-x: auto;
+  background: rgba(var(--v-theme-on-surface), 0.04);
+  padding: 24px !important;
+}
+
+.paper-page {
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 10%);
+  color: #3a3a3a;
+  margin-inline: auto;
+}
+
+.paper-page.paper-a4 {
+  inline-size: 210mm;
+  padding: 8mm;
+}
+
+.paper-page.paper-a5 {
+  inline-size: 148mm;
+  padding: 8mm;
+}
+
+/* Monthly collection report (A4) */
+.rpt-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+  padding-block: 2.5mm;
+}
+
+.rpt-lbl {
+  color: #5b6b7b;
+}
+
+.rpt-lbl small {
+  font-size: 7.5pt;
+}
+
+.rpt-kpis {
+  display: grid;
+  gap: 3mm;
+  grid-template-columns: repeat(4, 1fr);
+  margin-block-end: 4mm;
+}
+
+.rpt-kpi {
+  border: 1px solid var(--inv-blue);
+  text-align: center;
+}
+
+.rpt-kpi-head {
+  background: var(--inv-blue-light);
+  color: #1e3a5f;
+  font-size: 9pt;
+  font-weight: 700;
+  line-height: 1.5;
+  padding-block: 1mm;
+}
+
+.rpt-kpi-head small {
+  display: block;
+  font-size: 7pt;
+}
+
+.rpt-kpi-value {
+  font-size: 13pt;
+  font-weight: 700;
+  padding-block-start: 1.5mm;
+}
+
+.rpt-kpi-sub {
+  font-size: 8.5pt;
+  padding-block-end: 1.5mm;
+}
+
+.rpt-grid {
+  display: grid;
+  align-items: start;
+  gap: 4mm;
+  grid-template-columns: 1fr 1fr;
+}
+
+.rpt-table {
+  border: 1px solid var(--inv-blue);
+  font-size: 9pt;
+  inline-size: 100%;
+}
+
+.rpt-table th,
+.rpt-table td {
+  padding-block: 0.8mm;
+  padding-inline: 2mm;
+}
+
+.rpt-table thead th {
+  background: var(--inv-blue-light);
+  color: #1e3a5f;
+  font-weight: 700;
+  text-align: start;
+}
+
+.rpt-table thead th.rpt-caption {
+  background: var(--inv-blue);
+  color: #fff;
+}
+
+.rpt-table tbody tr + tr td {
+  border-block-start: 1px solid #dbe5f0;
+}
+
+.rpt-table tfoot td {
+  border-block-start: 1.5px solid var(--inv-blue);
+  font-weight: 700;
+}
+
+.rpt-table small {
+  font-size: 7pt;
+}
+
+.rpt-days {
+  margin-block-start: 4mm;
+}
+
+.rpt-caption-bar {
+  background: var(--inv-blue);
+  color: #fff;
+  font-weight: 700;
+  margin-block-end: 2mm;
+  padding-block: 1mm;
+  padding-inline: 2mm;
+}
+
+.rpt-caption-bar small {
+  font-size: 7.5pt;
+  font-weight: 400;
+}
+
+.rpt-note {
+  font-size: 8.5pt;
+  font-style: italic;
+  margin-block-start: 2mm;
+}
+
+.rpt-sheet .rcp-sign > div {
+  inline-size: 28%;
+}
+
+.rpt-sign {
+  break-inside: avoid;
+  margin-block-start: 10mm;
+}
+
+/* Utility classes the sheets use, so they don't depend on the app's CSS. */
+.inv-sheet .text-end {
+  text-align: end;
+}
+
+.inv-sheet .text-center {
+  text-align: center;
+}
+
+.inv-sheet .ms-3 {
+  margin-inline-start: 3mm;
+}
+
+/* Several invoices printed together: one per page. */
+.print-page {
+  break-after: page;
+}
+
+.print-page:last-child {
+  break-after: auto;
+}

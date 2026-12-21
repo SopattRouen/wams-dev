@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WAMS">
+  <defs>
+    <linearGradient id="wams-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <clipPath id="wams-drop">
+      <path d="M32 9C32 9 15 28.5 15 40a17 17 0 0 0 34 0C49 28.5 32 9 32 9Z"/>
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#wams-bg)"/>
+  <path d="M32 9C32 9 15 28.5 15 40a17 17 0 0 0 34 0C49 28.5 32 9 32 9Z" fill="#FFFFFF"/>
+  <g clip-path="url(#wams-drop)">
+    <path d="M10 41c4.5-3.5 9-3.5 13.5 0s9 3.5 13.5 0 9-3.5 13.5 0 9 3.5 13.5 0V60H10Z" fill="#38BDF8"/>
+    <path d="M10 48c4.5-3.5 9-3.5 13.5 0s9 3.5 13.5 0 9-3.5 13.5 0 9 3.5 13.5 0V60H10Z" fill="#1D4ED8"/>
+  </g>
+  <path d="M24.5 33.5c0-3.5 2.5-7.5 4.5-10" fill="none" stroke="#BAE6FD" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
